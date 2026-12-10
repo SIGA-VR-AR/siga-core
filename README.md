@@ -1,6 +1,6 @@
 # SIGA Core
 
-Base reutilizável da equipe para o desenvolvimento de aplicações VR em Unity, distribuída como pacotes do Unity Package Manager (UPM).
+Base reutilizável para o desenvolvimento de aplicações VR em Unity, distribuída como pacotes do Unity Package Manager (UPM).
 
 O SIGA-Core é dividido em um pacote de **contratos** e um pacote de **implementação** para cada SDK suportado. Cada projeto escolhe o SDK **antes de começar** e instala o SIGA-Core com **uma** implementação. Trocar de SDK durante o desenvolvimento não faz parte do fluxo previsto.
 
@@ -69,16 +69,29 @@ com.xrteam.siga-core.<sdk>/
 6. Quando a implementação escolhida oferecer um rig pronto, criar o rig do projeto (`PF_PlayerRig`) como Prefab Variant. Atualmente, XRI e Meta ainda não incluem rigs; configure o rig no próprio projeto.
 7. Desenvolver o projeto.
 
-Instalação por URL Git (sem registry), em `Packages/manifest.json`:
+### Instalação pelo Unity Package Manager (URL Git)
+
+No Unity, abra **Window > Package Management > Package Manager**, clique em **+ > Add package from git URL...** e use a URL correspondente:
+
+| Pacote | URL |
+|---|---|
+| `com.xrteam.siga-core` | `https://github.com/SIGA-VR-AR/siga-core.git?path=/Packages/com.xrteam.siga-core` |
+| `com.xrteam.siga-core.meta` | `https://github.com/SIGA-VR-AR/siga-core.git?path=/Packages/com.xrteam.siga-core.meta` |
+| `com.xrteam.siga-core.xri` | `https://github.com/SIGA-VR-AR/siga-core.git?path=/Packages/com.xrteam.siga-core.xri` |
+
+Adicione primeiro o `com.xrteam.siga-core` e depois **somente uma** implementação (`.meta` ou `.xri`). Por exemplo, para XRI, as dependências em `Packages/manifest.json` ficam assim:
 
 ```json
 "dependencies": {
-  "com.xrteam.siga-core":     "https://github.com/<org>/SIGA-Core.git?path=/Packages/com.xrteam.siga-core#v1.0.0",
-  "com.xrteam.siga-core.xri": "https://github.com/<org>/SIGA-Core.git?path=/Packages/com.xrteam.siga-core.xri#v1.0.0"
+  "com.xrteam.siga-core":     "https://github.com/SIGA-VR-AR/siga-core.git?path=/Packages/com.xrteam.siga-core",
+  "com.xrteam.siga-core.xri": "https://github.com/SIGA-VR-AR/siga-core.git?path=/Packages/com.xrteam.siga-core.xri"
 }
 ```
 
-- **Sem registry, o `siga-core` não é baixado automaticamente:** o `package.json` aceita apenas versões, não URLs Git. Por isso o core é adicionado primeiro, e as duas entradas usam a mesma tag.
+- Para Meta, use as mesmas entradas, substituindo a URL de `com.xrteam.siga-core.xri` pela URL de `com.xrteam.siga-core.meta` da tabela. Não instale as duas implementações no mesmo projeto.
+- As URLs sem sufixo usam a branch padrão do repositório (`main`), que concentra as atualizações liberadas. A Unity registra o commit baixado em `Packages/packages-lock.json`; versione esse arquivo para que toda a equipe use o mesmo commit.
+- Para receber as atualizações mais recentes da `main`, use **+ > Add package from git URL...** com a mesma URL (a Unity ignora o commit registrado nesse caso) e versione o `packages-lock.json` atualizado. Faça isso com o `siga-core` e a implementação juntos, para que fiquem no mesmo commit.
+- **Sem registry, o `siga-core` não é baixado automaticamente:** o `package.json` aceita apenas versões, não URLs Git. Por isso, adicione o core explicitamente junto com a implementação.
 - **Com registry com escopo** (OpenUPM para repositório público; Verdaccio ou serviço equivalente para repositório privado), basta declarar a implementação: o `siga-core` vem como dependência. O GitHub Packages não é compatível com os nomes de pacote da Unity (`com.xrteam.*`).
 - **Meta XR SDK:** antes de instalar o `com.xrteam.siga-core.meta`, configure o registry oficial do Meta no `Packages/manifest.json`:
 

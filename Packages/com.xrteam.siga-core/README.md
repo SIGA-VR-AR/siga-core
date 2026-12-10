@@ -83,7 +83,7 @@ com.xrteam.siga-core/
 │   ├── Services/             SIGAServices
 │   ├── Bootstrap/            Inicialização da aplicação
 │   ├── Configuration/        XRPerformanceConfigurator
-│   ├── Scenes/               ScreenFader (+ shader), SceneLoader, ScenePrewarmer
+│   ├── Scenes/               ScreenFader (+ SH_ScreenFade.shader), SceneLoader, ScenePrewarmer
 │   ├── Events/               Eventos
 │   ├── Player/               PlayerTeleporter, InactivityMonitor
 │   ├── Audio/                Áudio
@@ -102,7 +102,7 @@ com.xrteam.siga-core/
 └── LICENSE.md                Licença MIT
 ```
 
-As pastas vazias contêm um arquivo `.gitkeep` para que sejam preservadas no controle de versão; o Unity ignora arquivos iniciados por ponto.
+Pastas vazias previstas na estrutura do pacote podem ser mantidas com um arquivo `.gitkeep` e o `.meta` da pasta, ambos versionados. O `.gitkeep` pode ser removido quando a pasta receber conteúdo.
 
 ### Assemblies e namespaces
 

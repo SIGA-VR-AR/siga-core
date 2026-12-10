@@ -15,7 +15,7 @@ namespace SIGA.Core.Services
     /// </remarks>
     public static class SIGAServices
     {
-        private static readonly Dictionary<Type, object> _services = new Dictionary<Type, object>();
+        private static readonly Dictionary<Type, object> Services = new Dictionary<Type, object>();
 
         /// <summary>Registra (ou substitui) a implementação do contrato <typeparamref name="T"/>.</summary>
         public static void Register<T>(T service) where T : class
@@ -25,7 +25,7 @@ namespace SIGA.Core.Services
                 throw new ArgumentNullException(nameof(service));
             }
 
-            _services[typeof(T)] = service;
+            Services[typeof(T)] = service;
         }
 
         /// <summary>
@@ -37,9 +37,9 @@ namespace SIGA.Core.Services
         /// <returns><c>true</c> se o registro foi removido.</returns>
         public static bool Unregister<T>(T service) where T : class
         {
-            if (_services.TryGetValue(typeof(T), out object current) && ReferenceEquals(current, service))
+            if (Services.TryGetValue(typeof(T), out object current) && ReferenceEquals(current, service))
             {
-                return _services.Remove(typeof(T));
+                return Services.Remove(typeof(T));
             }
 
             return false;
@@ -49,11 +49,11 @@ namespace SIGA.Core.Services
         /// <remarks>Componentes destruídos são tratados como não registrados.</remarks>
         public static bool TryGet<T>(out T service) where T : class
         {
-            if (_services.TryGetValue(typeof(T), out object current))
+            if (Services.TryGetValue(typeof(T), out object current))
             {
                 if (current is UnityEngine.Object unityObject && unityObject == null)
                 {
-                    _services.Remove(typeof(T));
+                    Services.Remove(typeof(T));
                 }
                 else
                 {
@@ -85,6 +85,6 @@ namespace SIGA.Core.Services
 
         // Também limpa o registro ao entrar em Play Mode com o recarregamento de domínio desativado.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        internal static void Clear() => _services.Clear();
+        internal static void Clear() => Services.Clear();
     }
 }
