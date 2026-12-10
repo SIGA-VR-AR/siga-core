@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: 443a5859b1924146a5e981f8bdb1c088
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - fadeShader: {fileID: 4800000, guid: 31f02d4db36343b6ab33c71acbf8b02a, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
