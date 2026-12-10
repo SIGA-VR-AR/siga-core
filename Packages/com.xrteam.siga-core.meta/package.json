@@ -11,7 +11,9 @@
   },
   "dependencies": {
     "com.xrteam.siga-core": "1.0.0",
-    "com.meta.xr.sdk.interaction.ovr": "210.0.0"
+    "com.meta.xr.sdk.interaction.ovr": "210.0.0",
+    "com.unity.modules.ai": "1.0.0",
+    "com.unity.modules.physics2d": "1.0.0"
   },
   "keywords": [
     "xr",

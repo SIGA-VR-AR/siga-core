@@ -4,7 +4,7 @@ Base reutilizável para o desenvolvimento de aplicações VR em Unity, distribu�
 
 O SIGA-Core é dividido em um pacote de **contratos** e um pacote de **implementação** para cada SDK suportado. Cada projeto escolhe o SDK **antes de começar** e instala o SIGA-Core com **uma** implementação. Trocar de SDK durante o desenvolvimento não faz parte do fluxo previsto.
 
-O objetivo dos pacotes de implementação é formar a base completa dos projetos, com o que é comum à equipe pronto e configurado. Atualmente, XRI e Meta ainda estão em construção e oferecem somente o contrato de grab. O que não estiver nos pacotes é desenvolvido no próprio projeto e, se passar a se repetir entre projetos, é promovido ao SIGA-Core (ver [Evolução do SIGA-Core](#evolução-do-siga-core)).
+O objetivo dos pacotes de implementação é formar a base completa dos projetos, com o que é comum à equipe pronto e configurado. Atualmente, ambos oferecem o contrato de grab, e o pacote Meta também inclui um rig inicial do jogador. O que não estiver nos pacotes é desenvolvido no próprio projeto e, se passar a se repetir entre projetos, é promovido ao SIGA-Core (ver [Evolução do SIGA-Core](#evolução-do-siga-core)).
 
 - Versão mínima do Unity: **6000.6** (Unity 6.6)
 - Dispositivos-alvo: Meta Quest 2 e Meta Quest 3
@@ -15,7 +15,7 @@ O objetivo dos pacotes de implementação é formar a base completa dos projetos
 |---|---|---|---|
 | [`com.xrteam.siga-core`](Packages/com.xrteam.siga-core/README.md) | Contratos (interfaces), lógica que não depende de SDK, registro de serviços, validações de Editor e testes de contrato. | Apenas módulos da Unity | Disponível |
 | [`com.xrteam.siga-core.xri`](Packages/com.xrteam.siga-core.xri/README.md) | Implementação XRI; atualmente oferece `IGrabbable` via `XRIGrabbable` (sem rig ou prefabs). | `siga-core` + XRI + XR Hands | Em construção |
-| [`com.xrteam.siga-core.meta`](Packages/com.xrteam.siga-core.meta/README.md) | Implementação Meta; atualmente oferece `IGrabbable` via `MetaGrabbable` (sem rig ou prefabs). | `siga-core` + Meta XR Interaction SDK | Em construção |
+| [`com.xrteam.siga-core.meta`](Packages/com.xrteam.siga-core.meta/README.md) | Implementação Meta: `IGrabbable` via `MetaGrabbable` e rig inicial com câmera XR, mãos, controles e grab. | `siga-core` + Meta XR Interaction SDK | Em construção |
 
 Regras:
 
@@ -40,6 +40,7 @@ SIGA-Core/
 │       └── Documentation~/Coverage.md    ← cobertura dos contratos
 │   └── com.xrteam.siga-core.meta/        ← implementação Meta
 │       ├── Runtime/                      ← SIGA.Core.Meta
+│       ├── Prefabs/Player/               ← PF_PlayerRig_Meta
 │       ├── Tests/                        ← SIGA.Core.Meta.Tests
 │       └── Documentation~/Coverage.md    ← cobertura dos contratos
 ├── README.md
@@ -66,7 +67,7 @@ com.xrteam.siga-core.<sdk>/
 3. Adicionar o `com.xrteam.siga-core`.
 4. Adicionar **uma** implementação: `com.xrteam.siga-core.xri` **ou** `com.xrteam.siga-core.meta`. O Package Manager instala o SDK correspondente.
 5. Configurar o provedor XR no XR Plug-in Management e executar a validação (**Tools > SIGA Core > Validate Implementation**).
-6. Quando a implementação escolhida oferecer um rig pronto, criar o rig do projeto (`PF_PlayerRig`) como Prefab Variant. Atualmente, XRI e Meta ainda não incluem rigs; configure o rig no próprio projeto.
+6. Para Meta, use o [rig do pacote](Packages/com.xrteam.siga-core.meta/README.md#rig-do-jogador) e, se precisar personalizá-lo, crie um Prefab Variant (`PF_PlayerRig`). Para XRI, configure o rig no próprio projeto.
 7. Desenvolver o projeto.
 
 ### Instalação pelo Unity Package Manager (URL Git)
@@ -131,7 +132,7 @@ Detalhes de atualização e publicação de versões no [README do `siga-core`](
 
 ### O que cada implementação entrega pronto
 
-O quadro abaixo descreve o objetivo de cada pacote quando estiver completo. No estado atual, XRI e Meta implementam somente `IGrabbable`; rigs, prefabs, configurações e samples ainda não estão incluídos.
+O quadro abaixo descreve o objetivo de cada pacote quando estiver completo. No estado atual, XRI e Meta implementam `IGrabbable`, e Meta oferece o `PF_PlayerRig_Meta` com câmera XR, mãos, controles e grab. Os demais itens do quadro ainda são planejados.
 
 | Item | Descrição |
 |---|---|
