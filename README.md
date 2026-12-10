@@ -228,9 +228,6 @@ O SIGA-Core substitui o antigo pacote `com.xrteam.xr-core` (XR Core).
 - [ ] Demais contratos (jogador/teleporte, hápticos, poke, socket).
 - [ ] Montar o `PF_PlayerRig_XRI` e os prefabs prontos.
 - [x] Criar o `com.xrteam.siga-core.meta` com `MetaGrabbable` e testes de contrato para validar o contrato de grab no Meta XR SDK.
-- [ ] Atualizar o projeto de desenvolvimento (`XR-Core-Dev`) para os novos pacotes.
-
-Projetos que usavam o XR-Core precisam trocar `com.xrteam.xr-core` pelos dois pacotes no `manifest.json` e os `using XR.Core...` por `using SIGA.Core...`. Componentes nas cenas continuam ligados, pois os arquivos `.meta` (GUIDs) foram preservados; UnityEvents que apontam para métodos do pacote precisam ser revisados.
 
 ## Licença
 
