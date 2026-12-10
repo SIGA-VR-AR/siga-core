@@ -14,6 +14,8 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Shader renomeado para `Hidden/SIGA Core/Screen Fade`, menu para **Tools > SIGA Core** e prefixo das mensagens de log para `[SIGA Core]`.
 - Titular do copyright definido como Lucas de Lagos e campo `author` adicionado ao `package.json`.
 - Dependências dos módulos nativos `com.unity.modules.audio`, `com.unity.modules.physics` e `com.unity.modules.xr`.
+- Arquivo do shader de cortina renomeado de `ScreenFade.shader` para `SH_ScreenFade.shader`, seguindo o prefixo `SH_` da arquitetura base. O GUID e o nome `Hidden/SIGA Core/Screen Fade` foram mantidos, então as referências existentes continuam válidas.
+- Campo interno `SIGAServices._services` renomeado para `Services`, seguindo a convenção de campos `static readonly`.
 
 ### Adicionado
 
