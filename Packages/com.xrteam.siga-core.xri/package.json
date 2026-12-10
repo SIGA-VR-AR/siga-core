@@ -1,0 +1,23 @@
+{
+  "name": "com.xrteam.siga-core.xri",
+  "version": "1.0.0",
+  "displayName": "SIGA Core XRI",
+  "description": "Implementação dos contratos do SIGA Core com o XR Interaction Toolkit e o XR Hands.",
+  "unity": "6000.6",
+  "license": "MIT",
+  "author": {
+    "name": "Lucas de Lagos",
+    "email": "lucaspandolfi01@gmail.com"
+  },
+  "dependencies": {
+    "com.xrteam.siga-core": "1.0.0",
+    "com.unity.xr.hands": "1.9.0",
+    "com.unity.xr.interaction.toolkit": "3.6.1"
+  },
+  "keywords": [
+    "xr",
+    "vr",
+    "siga",
+    "xri"
+  ]
+}

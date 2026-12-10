@@ -1,0 +1,23 @@
+{
+  "name": "com.xrteam.siga-core",
+  "version": "1.0.0",
+  "displayName": "SIGA Core",
+  "description": "Contratos e lógica independente de SDK da base SIGA para aplicações VR em Unity. Requer um pacote de implementação (com.xrteam.siga-core.xri ou com.xrteam.siga-core.meta).",
+  "unity": "6000.6",
+  "license": "MIT",
+  "author": {
+    "name": "Lucas de Lagos",
+    "email": "lucaspandolfi01@gmail.com"
+  },
+  "dependencies": {
+    "com.unity.modules.audio": "1.0.0",
+    "com.unity.modules.physics": "1.0.0",
+    "com.unity.modules.xr": "1.0.0"
+  },
+  "keywords": [
+    "xr",
+    "vr",
+    "core",
+    "siga"
+  ]
+}

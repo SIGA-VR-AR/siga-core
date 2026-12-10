@@ -1,0 +1,17 @@
+{
+    "name": "SIGA.Core.Meta",
+    "rootNamespace": "SIGA.Core.Meta",
+    "references": [
+        "SIGA.Core",
+        "Oculus.Interaction"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

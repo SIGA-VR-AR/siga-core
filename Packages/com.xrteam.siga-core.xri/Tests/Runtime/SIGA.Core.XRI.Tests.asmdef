@@ -1,0 +1,25 @@
+{
+    "name": "SIGA.Core.XRI.Tests",
+    "rootNamespace": "SIGA.Core.XRI.Tests",
+    "references": [
+        "SIGA.Core",
+        "SIGA.Core.Tests",
+        "SIGA.Core.XRI",
+        "Unity.XR.Interaction.Toolkit",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,25 @@
+{
+    "name": "SIGA.Core.Meta.Tests",
+    "rootNamespace": "SIGA.Core.Meta.Tests",
+    "references": [
+        "SIGA.Core",
+        "SIGA.Core.Tests",
+        "SIGA.Core.Meta",
+        "Oculus.Interaction",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
